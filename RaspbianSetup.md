@@ -25,3 +25,11 @@
 * Select **Network Options**
 * Select **Wi-Fi**
 
+## Enable OpenSSH
+
+* Run `sudo raspi-config`
+* Select `Interfacing Options`
+* Select `SSH`
+
+
+
