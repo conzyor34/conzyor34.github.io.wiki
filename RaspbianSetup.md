@@ -9,13 +9,7 @@
 
 ## Add to wireless network
 
-* Run `sudo vi /etc/wpa_supplicant/wpa_supplicant.conf`
-* Add the following to the file:
-
-      network={
-        ssid="testing"
-        psk="testingPassword"
-      }
-
-* Reboot
+* Run `wpa_passphrase "ssid" "ssidpassword" | sudo tee /etc/wpa_supplicant/wpa_supplicant.conf`
+* Run `sudo systemctl enable wpa_supplicant`
+* Run `sudo systemctl restart wpa_supplicant`
 
