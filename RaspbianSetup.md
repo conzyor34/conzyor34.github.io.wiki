@@ -7,7 +7,7 @@
 * Run `sudo locale-gen en_US.UTF-8`
 * Run `sudo dpkg-reconfigure keyboard-layouts` to configure the keyboard.
 
-## Add to wireless network via commandline
+## Add to wireless network
 
 * Run `sudo vi /etc/wpa_supplicant/wpa_supplicant.conf`
 * Add the following to the file:
