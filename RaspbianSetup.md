@@ -1,15 +1,27 @@
 # Notes on getting Raspbian set up
 
-## Setting Locale and Keyboard for US
+## Setting Locale
 
-* Run `sudo dpkg-reconfigure locales`
-* Enable the `en_US.UTF-8` locale
-* Run `sudo locale-gen en_US.UTF-8`
-* Run `sudo dpkg-reconfigure keyboard-layouts` to configure the keyboard.
+* Run `sudo raspi-config`
+* Select **Localisation Options**
+* Select **Change Locale**
+* Enable **en-US.UTF-8**
+* On the next screen, select **en-US.UTF-8** as the default locale for the system.
+
+## Setting Keyboard
+
+* Run `sudo raspi-config`
+* Select **Localisation Options**
+* Select **Change Keyboard Layout**
+* Select **Generic 104-key PC**
+* Select **Other**
+* Select **English (US)**
+* Select **English (US)** again.
+* Choose remaining defaults.
 
 ## Add to wireless network
 
-* Run `wpa_passphrase "ssid" "ssidpassword" | sudo tee /etc/wpa_supplicant/wpa_supplicant.conf`
-* Run `sudo systemctl enable wpa_supplicant`
-* Run `sudo systemctl restart wpa_supplicant`
+* Run `sudo raspi-config`
+* Select **Network Options**
+* Select **Wi-Fi**
 
