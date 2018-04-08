@@ -2,4 +2,4 @@ Welcome to the conzyor34.github.io wiki!
 
 * [Notes on getting Raspbian set up.](RaspbianSetup)
 
-* [Streaming from a webcam with VLC.](VLCStreaming)
+* [Streaming from a webcam to HTML5.](WebcamStreaming)
