@@ -1,33 +1,14 @@
-# Live Streaming with `ffserver` and `ffmpeg`
+# Live Streaming with `ffmpeg`
 
-## Streaming webm to a web browser
+Stream to a web browser using HLS.
 
-Using a Microsoft LifeCam 5000, the maximum resolution and framerate my intel Core i5-3230M supports with ffmpeg encoding is 10fps at a resolution of 640x360.
-
-Here is the `ffserver` configuration:
-
-```
-<Stream feed1.webm>
-Feed feed1.ffm
-Format webm
-NoAudio
-VideoCodec libvpx
-VideoSize 640x360
-VideoFrameRate 10
-AVOptionVideo flags +global_header
-AVOptionVideo cpu-used 0
-AVOptionVideo qmin 10
-AVOptionVideo qmax 42
-AVOptionVideo quality good
-AVOptionAudio flags +global_header
-PreRoll 15
-StartSendOnKey
-VideoBitRate 400
-</Stream>
-```
-
-Here is the ffmpeg command line:
+* Source is a Microsoft LifeCam 5000 v4l2 device at `/dev/video0`
+* View supported formats/resolutions with `ffmpeg -f v4l2 -list_formats all -i /dev/video0`
+* Resolution is 1280 x 720.
+* Frame rate is 10fps.
+* CPU has Intel HD Graphics 4000, which supports hardware h264 encoding via vaapi.
+  * Encoding is done with very little CPU usage
 
 ```
-ffmpeg -i /dev/video0 -video_size 640x360 http://localhost:8090/feed1.ffm
+ffmpeg -vaapi_device /dev/dri/renderD128 -i /dev/video0 -vf 'format=yuyv422,hwupload' -codec:v h264_vaapi -qp 18 -f hls -hls_flags delete_segments /var/www/html/stream0.m3u8
 ```
