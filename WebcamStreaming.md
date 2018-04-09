@@ -13,13 +13,11 @@ Stream to a web browser using HLS.
 ffmpeg -vaapi_device /dev/dri/renderD128 -i /dev/video0 -vf 'format=yuyv422,hwupload' -codec:v h264_vaapi -qp 18 -f hls -hls_flags delete_segments /var/www/html/stream0.m3u8
 ```
 
-Streaming HLS requires the use of some external Javascript libraries since native support does not exist in desktop Chrome and other browsers. Here is an example HTML page utilizing the `video.js` javascript library with the HLS plugin to play HLS content.
+Streaming HLS requires the use of some external Javascript libraries since native support does not exist in desktop Chrome and other browsers. Here is an example HTML page utilizing the `video.js` javascript library with the `videojs-contrib-hls` plugin to play HLS content in all browsers.
 
-```
-
+```html
 <head>
   <link href="http://vjs.zencdn.net/6.6.3/video-js.css" rel="stylesheet">
-  <link href="style.css" rel="stylesheet">
 </head>
 
 <body>
