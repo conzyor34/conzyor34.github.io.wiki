@@ -60,27 +60,13 @@ Streaming HLS requires the use of some external Javascript libraries since nativ
 
 To prevent wearing out the SD card, a RAM disk can hold the transient transport streams as they are served to the browser.
 
-Create `/usr/lib/sysusers.d/ffmpeg.conf` with the following contents
+* Create `/usr/lib/sysusers.d/ffmpeg.conf` with the following contents
 
-```
-u ffmpeg - "ffmpeg streaming user"
-```
+      u ffmpeg - "ffmpeg streaming user"
 
-Run
+* Run `sudo systemd-sysusers`
+* Create `/etc/tmpfiles.d/video.conf` with the following contents
 
-```
-sudo systemd-sysusers
-```
+      d /var/run/video 2775 ffmpeg ffmpeg
 
-Create `/etc/tmpfiles.d/video.conf` with the following contents
-
-```
-d /var/run/video 2775 ffmpeg ffmpeg
-```
-
-Run 
-
-```
-sudo systemd-tmpfiles --create
-```
-
+* Run `sudo systemd-tmpfiles --create`
