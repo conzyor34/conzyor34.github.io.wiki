@@ -1,6 +1,6 @@
 # Live Streaming with `ffmpeg`
 
-Stream to a web browser using HLS.
+## Stream to a web browser using HLS.
 
 * Source is a Microsoft LifeCam 5000 v4l2 device at `/dev/video0`
 * View supported formats/resolutions with `ffmpeg -f v4l2 -list_formats all -i /dev/video0`
@@ -53,3 +53,34 @@ Streaming HLS requires the use of some external Javascript libraries since nativ
   </script>
 <body>
 ```
+
+## Stream to a web browser using MPEG_DASH
+
+## Web server preparation for Raspberry Pi
+
+To prevent wearing out the SD card, a RAM disk can hold the transient transport streams as they are served to the browser.
+
+Create `/usr/lib/sysusers.d/ffmpeg.conf` with the following contents
+
+```
+u ffmpeg - "ffmpeg streaming user"
+```
+
+Run
+
+```
+sudo systemd-sysusers
+```
+
+Create `/etc/tmpfiles.d/video.conf` with the following contents
+
+```
+d /var/run/video 2775 ffmpeg ffmpeg
+```
+
+Run 
+
+```
+sudo systemd-tmpfiles --create
+```
+
