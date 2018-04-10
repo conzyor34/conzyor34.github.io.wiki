@@ -5,6 +5,7 @@
 * Create `/usr/lib/sysusers.d/ffmpeg.conf` with the following contents
 
       u ffmpeg - "ffmpeg streaming user"
+      m ffmpeg video
 
 * Run `sudo systemd-sysusers`
 * To prevent wearing out the SD card, a RAM disk can hold the transient transport streams as they are served to the browser.
@@ -147,3 +148,6 @@ Restart=always
 WantedBy=multi-user.target
 ```
 
+Streaming HLS requires the use of some external Javascript libraries since native support does not exist in desktop Chrome and other browsers. Here is an example HTML page utilizing the `video.js` javascript library with the `videojs-contrib-hls` plugin to play HLS content in all browsers.
+
+```html
