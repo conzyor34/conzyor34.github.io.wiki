@@ -1,8 +1,26 @@
 # Live Streaming with `ffmpeg`
 
-## Stream to a web browser using HLS.
+## Preparation for Raspbian
 
-* Source is a Microsoft LifeCam 5000 v4l2 device at `/dev/video0`
+* Create `/usr/lib/sysusers.d/ffmpeg.conf` with the following contents
+
+      u ffmpeg - "ffmpeg streaming user"
+
+* Run `sudo systemd-sysusers`
+* To prevent wearing out the SD card, a RAM disk can hold the transient transport streams as they are served to the browser.
+* Create `/etc/tmpfiles.d/video.conf` with the following contents
+
+      d /var/run/video 2775 ffmpeg ffmpeg
+
+* Run `sudo systemd-tmpfiles --create`
+* Install Apache with `sudo apt install apache2`. I am old and codgy, so I still use Apache. Trendy people use nginx.
+* Create a symlink to the RAM disk containing the temporary transport files `sudo ln -s /run/video /var/www/html/video`
+* Enable Apache with `sudo systemctl enable apache2`
+* Start Apache with `sudo systemctl start apache2`
+
+## Example: Stream to a web browser using HLS.
+
+* Source is a USB webcam v4l2 device at `/dev/video0`
 * View supported formats/resolutions with `ffmpeg -f v4l2 -list_formats all -i /dev/video0`
 * Resolution is 1280 x 720.
 * Frame rate is 10fps.
@@ -10,7 +28,15 @@
   * Encoding is done with very little CPU usage
 
 ```
-ffmpeg -vaapi_device /dev/dri/renderD128 -i /dev/video0 -vf 'format=yuyv422,hwupload' -codec:v h264_vaapi -qp 18 -f hls -hls_flags delete_segments /var/www/html/stream0.m3u8
+/usr/bin/ffmpeg \
+    -vaapi_device /dev/dri/renderD128 \
+    -i /dev/video0 \
+    -vf 'format=yuyv422,hwupload' \
+    -codec:v h264_vaapi \
+    -qp 18 \
+    -f hls \
+    -hls_flags delete_segments \
+    /var/www/html/stream0.m3u8
 ```
 
 To automatically stream in the background, configure a systemd service.
@@ -54,19 +80,70 @@ Streaming HLS requires the use of some external Javascript libraries since nativ
 <body>
 ```
 
-## Stream to a web browser using MPEG_DASH
+## Example: Stream to a web browser using MPEG_DASH
 
-## Web server preparation for Raspberry Pi
+* Source is the Raspberry Pi Camera v2 at `/dev/video0`
+* View supported formats/resolutions with `ffmpeg -f v4l2 -list_formats all -i /dev/video0`
+* Resolution is 1280 x 720.
+* Frame rate is 30fps.
+* The Raspberry Pi has OpenMAX IL H.264 video encoder, which supports hardware h264 encoding via h264_omx encoder.
+  * Encoding is done with very little CPU usage
 
-To prevent wearing out the SD card, a RAM disk can hold the transient transport streams as they are served to the browser.
+```
+/usr/bin/ffmpeg -y \
+    -f v4l2 \
+    -video_size 1080x720 \
+    -framerate 30 \
+    -i /dev/video0 \
+    -vcodec h264_omx \
+    -keyint_min 0 \
+    -g 100 \
+    -map 0:v \
+    -b:v 1000k \
+    -f dash \
+    -min_seg_duration 2000 \
+    -use_template 1 \
+    -use_timeline 0 \
+    -init_seg_name init-video0-\$RepresentationID\$.mp4 \
+    -media_seg_name video0-\$RepresentationID\$-\$Number\$.mp4 \
+    -remove_at_exit 1 \
+    -window_size 2 \
+    /run/video/video0.mpd
+```
 
-* Create `/usr/lib/sysusers.d/ffmpeg.conf` with the following contents
+To automatically stream in the background, configure a systemd service.
 
-      u ffmpeg - "ffmpeg streaming user"
+```systemd
+[Unit]
+Description=ffmpeg streaming
+After=network.target
 
-* Run `sudo systemd-sysusers`
-* Create `/etc/tmpfiles.d/video.conf` with the following contents
+[Service]
+ExecStart=/usr/bin/ffmpeg -y \
+    -f v4l2 \
+    -video_size 1080x720 \
+    -framerate 30 \
+    -i /dev/video0 \
+    -vcodec h264_omx \
+    -keyint_min 0 \
+    -g 100 \
+    -map 0:v \
+    -b:v 1000k \
+    -f dash \
+    -min_seg_duration 2000 \
+    -use_template 1 \
+    -use_timeline 0 \
+    -init_seg_name init-video0-\$RepresentationID\$.mp4 \
+    -media_seg_name video0-\$RepresentationID\$-\$Number\$.mp4 \
+    -remove_at_exit 1 \
+    -window_size 2 \
+    /run/video/video0.mpd
+Type=simple
+User=ffmpeg
+Group=ffmpeg
+Restart=always
 
-      d /var/run/video 2775 ffmpeg ffmpeg
+[Install]
+WantedBy=multi-user.target
+```
 
-* Run `sudo systemd-tmpfiles --create`
