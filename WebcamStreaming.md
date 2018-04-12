@@ -100,15 +100,15 @@ Streaming HLS requires the use of some external Javascript libraries since nativ
     -keyint_min 0 \
     -g 100 \
     -map 0:v \
-    -b:v 1000k \
+    -b:v 2000k \
     -f dash \
-    -min_seg_duration 2000 \
+    -min_seg_duration 1000 \
     -use_template 1 \
     -use_timeline 0 \
     -init_seg_name init-video0-\$RepresentationID\$.mp4 \
     -media_seg_name video0-\$RepresentationID\$-\$Number\$.mp4 \
     -remove_at_exit 1 \
-    -window_size 2 \
+    -window_size 1 \
     /run/video/video0.mpd
 ```
 
@@ -122,22 +122,22 @@ After=network.target
 [Service]
 ExecStart=/usr/bin/ffmpeg -y \
     -f v4l2 \
-    -video_size 1080x720 \
+    -video_size 1280x720 \
     -framerate 30 \
     -i /dev/video0 \
     -vcodec h264_omx \
     -keyint_min 0 \
     -g 100 \
     -map 0:v \
-    -b:v 1000k \
+    -b:v 2000k \
     -f dash \
-    -min_seg_duration 2000 \
+    -min_seg_duration 1000 \
     -use_template 1 \
     -use_timeline 0 \
-    -init_seg_name init-video0-\$RepresentationID\$.mp4 \
-    -media_seg_name video0-\$RepresentationID\$-\$Number\$.mp4 \
+    -init_seg_name init-video0-$RepresentationID$.mp4 \
+    -media_seg_name video0-$RepresentationID$-$Number$.mp4 \
     -remove_at_exit 1 \
-    -window_size 2 \
+    -window_size 1 \
     /run/video/video0.mpd
 Type=simple
 User=ffmpeg
@@ -147,7 +147,29 @@ Restart=always
 [Install]
 WantedBy=multi-user.target
 ```
+Obtain required javascript libraries and place in `js` subdirectory.
 
-Streaming HLS requires the use of some external Javascript libraries since native support does not exist in desktop Chrome and other browsers. Here is an example HTML page utilizing the `video.js` javascript library with the `videojs-contrib-hls` plugin to play HLS content in all browsers.
+* dash.all.min.js
+* shaka-player.compiled.js
+* videojs-dash.min.js
+
+Create an html file `video0_dash_shaka.html` with a streaming player.
 
 ```html
+<!DOCTYPE html>
+<html>
+  <head>
+  </head>
+  <body>
+    <video id="video0" width="960" height="540" controls autoplay>
+    </video>
+    <script src="js/shaka-player.compiled.js"></script>
+    <script>
+      var manifestUri = "video/video0.mpd";
+      var video = document.getElementById('video0');
+      var player = new shaka.Player(video);
+      player.load(manifestUri);
+    </script>
+  </body>
+</html>
+```
