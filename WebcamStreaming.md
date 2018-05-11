@@ -81,6 +81,22 @@ Streaming HLS requires the use of some external Javascript libraries since nativ
 <body>
 ```
 
+## Example: Stream to a web browser using MPEG_DASH.
+
+* Source is a USB webcam v4l2 device at `/dev/video1`
+* View supported formats/resolutions with `ffmpeg -f v4l2 -list_formats all -i /dev/video0`
+* Resolution is 1280 x 720.
+* Frame rate is 30fps.
+* Video format off the camera is mjpeg
+* CPU has Intel HD Graphics 4000, which supports hardware h264 encoding via vaapi.
+  * Encoding is done with 30% CPU usage since jpeg needs to be decoded
+
+```
+/usr/bin/ffmpeg -y -f v4l2 -input_format mjpeg -video_size 1280x720 -framerate 30 -i /dev/v4l/by-id/usb-046d_Logitech_Webcam_C930e_A0573C0E-video-index0 -vf format=yuyv422,hwupload -vaapi_device /dev/dri/renderD128 -vcodec h264_vaapi -qp 18 -f dash -min_seg_duration 1000 -use_template 1 -use_timeline 0 -init_seg_name init-video0-\$RepresentationID\$.mp4 -media_seg_name video0-\$RepresentationID\$-\$Number\$.mp4 -remove_at_exit 1 -window_size 1 /var/www/html/video/video0.mpd
+```
+
+I had bad luck with this method. See below for configuration of MPEG-DASH player in web page.
+
 ## Example: Stream to a web browser using MPEG_DASH
 
 * Source is the Raspberry Pi Camera v2 at `/dev/video0`
