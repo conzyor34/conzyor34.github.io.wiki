@@ -4,7 +4,7 @@ Did anyone at Microsoft actually try to use this feature? The colors are unreada
   * Uncomment ```set bell-style none``` in ```/etc/inputrc```
   * Add ```setterm blength 0``` to ```~/.bash_profile```
 
-= TO-DO
+### TO-DO
 
 * Non-horrendous colors
 * Enable copy-and-paste
