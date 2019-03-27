@@ -1,16 +1,16 @@
 ### Configuring Pulseaudio
 
-Install pulseaudio packages
-      
-    sudo apt install pulseaudio
+Install pulseaudio packages.
+```      
+sudo apt install pulseaudio
+```
 
-Disable the per-user pulseaudio daemons:
-
+Disable the per-user pulseaudio daemons.
 ```
 sudo systemctl --global disable pulseaudio.service pulseaudio.socket
 ```
 
-Create a systemd unit for a system-wide pulseaudio daemon as `/etc/systemd/system/pulseaudio.service` with the following contents:
+Create a systemd unit for a system-wide pulseaudio daemon as `/etc/systemd/system/pulseaudio.service` with the following contents.
 
 ```
 [Unit]
@@ -25,19 +25,19 @@ Restart=always
 WantedBy=multi-user.target
 ```
 
-Create a systemd-tmpfiles configuration in `/etc/tmpfiles.d/pulse.conf`
+Create a systemd-tmpfiles configuration in `/etc/tmpfiles.d/pulse.conf`.
 
 ```
 d /run/pulse 1755 pulse pulse
 ```
 
-Enable the tmpfiles configuration
+Enable the tmpfiles configuration.
 
 ```
 sudo systemd-tmpfiles --create
 ```
 
-Edit `/etc/pulse/client.conf` and set
+Edit `/etc/pulse/client.conf` and set the following settings:
 
 ```
 autospawn=no
