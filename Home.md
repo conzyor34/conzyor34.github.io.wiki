@@ -4,6 +4,6 @@ Welcome to the conzyor34.github.io wiki!
 
 * [Streaming from a webcam to HTML5.](WebcamStreaming)
 
-* [Making Ubuntu/WSL Usable.](UbuntuWSL) 
+* [Windows Terminal settings](Windows Terminal Settings)
 
 * [Setting up PulseAudio to allow multiple users to mix sounds](PulseAudio)
