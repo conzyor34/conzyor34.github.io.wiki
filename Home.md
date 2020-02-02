@@ -7,3 +7,5 @@ Welcome to the conzyor34.github.io wiki!
 * [Windows Terminal settings](WindowsTerminalSettings)
 
 * [Setting up PulseAudio to allow multiple users to mix sounds](PulseAudio)
+
+* [An ffmpeg command line, explained](FfmpegExplained)
