@@ -1,4 +1,4 @@
-= An ffmpeg command line explained
+# An ffmpeg command line explained
 
 ```
 /usr/bin/ffmpeg 
