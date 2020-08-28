@@ -7,12 +7,12 @@ Configuration for Windows Terminal.
 {
     "$schema": "https://aka.ms/terminal-profiles-schema",
 
-    "defaultProfile": "{c6eaf9f4-32a7-5fdc-b5cf-066e8a4b1e40}",
+    "defaultProfile": "{58ad8b0c-3ef8-5f4d-bc6f-13e4c00f2530}",
 
     "profiles": {
         "defaults": {
             "fontFace": "Consolas",
-            "fontSize": 9,
+            "fontSize": 10,
             "colorScheme": "Minty",
             "cursorShape": "filledBox"
         },
@@ -38,16 +38,18 @@ Configuration for Windows Terminal.
                 "source": "Windows.Terminal.PowershellCore"
             },
             {
-                "guid": "{c6eaf9f4-32a7-5fdc-b5cf-066e8a4b1e40}",
-                "hidden": false,
-                "name": "Ubuntu-18.04",
-                "source": "Windows.Terminal.Wsl"
-            },
-            {
                 "guid": "{b453ae62-4e3d-5e58-b989-0a998ec441b8}",
                 "hidden": false,
                 "name": "Azure Cloud Shell",
                 "source": "Windows.Terminal.Azure"
+            },
+            {
+                "guid": "{58ad8b0c-3ef8-5f4d-bc6f-13e4c00f2530}",
+                "hidden": false,
+                "name": "Debian",
+                "source": "Windows.Terminal.Wsl",
+                "startingDirectory": "\\\\wsl$\\Debian\\home\\restelli",
+                "useAcrylic": false
             }
         ]
     },
@@ -57,23 +59,23 @@ Configuration for Windows Terminal.
         {
             "name": "Minty",
             "background": "#181818",
-            "foreground": "#FFFFFF",
+            "foreground": "#CCCCCC",
             "black":"#2E3436",
-            "red":"#CC0000",
-            "green":"#4E9A06",
-            "yellow":"#C4A000",
-            "blue":"#3465A4",
-            "purple":"#75507B",
-            "cyan":"#06989A",
-            "white":"#D3D7CF",
-            "brightBlack":"#555753",
-            "brightRed":"#EF2929",
-            "brightGreen":"#8AE234",
+            "red":"#661818",
+            "green":"#065E3C",
+            "yellow":"#727208",
+            "blue": "#123964",
+            "purple":"#5E1F5E",
+            "cyan":"#085466",
+            "white":"#707070",
+            "brightBlack":"#666666",
+            "brightRed":"#CD3131",
+            "brightGreen":"#0DBC79",
             "brightYellow":"#FCE94F",
-            "brightBlue":"#729FCF",
-            "brightPurple":"#AD7FA8",
-            "brightCyan":"#34E2E2",
-            "brightWhite":"#EEEEEC"
+            "brightBlue":"#328EEA",
+            "brightPurple": "#BC3FBC",
+            "brightCyan":"#11A8CD",
+            "brightWhite":"#E5E5E5"
         }
     ],
 
