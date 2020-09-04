@@ -49,6 +49,26 @@ and
 default-server = /var/run/pulse/native
 ```
 
+Edit `/etc/pulse/system.pa` and ensure the following line is commented out:
+
+```
+#load-module module-suspend-on-idle
+```
+
+Create the file `/etc/asound.conf` with the following contents:
+
+```
+pcm.!default {
+    type hw
+    card 1
+}
+
+ctl.!default {
+    type hw
+    card 1
+}
+```
+
 Enable and start the PulseAudio daemon.
 
 ```
