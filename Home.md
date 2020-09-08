@@ -9,3 +9,5 @@ Welcome to the conzyor34.github.io wiki!
 * [Setting up PulseAudio to allow multiple users to mix sounds](PulseAudio)
 
 * [An ffmpeg command line, explained](FfmpegExplained)
+
+* [Create an Animated GIT with ffmpeg](CreatingAnAnimatedGIFWithFfmpeg)
