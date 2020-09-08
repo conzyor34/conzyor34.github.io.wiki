@@ -10,4 +10,4 @@ Welcome to the conzyor34.github.io wiki!
 
 * [An ffmpeg command line, explained](FfmpegExplained)
 
-* [Create an Animated GIT with ffmpeg](CreatingAnAnimatedGIFWithFfmpeg)
+* [Create an Animated GIF with ffmpeg](CreatingAnAnimatedGIFWithFfmpeg)
