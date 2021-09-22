@@ -12,4 +12,4 @@ Welcome to the conzyor34.github.io wiki!
 
 * [Create an Animated GIF with ffmpeg](CreatingAnAnimatedGIFWithFfmpeg)
 
-* [Setting Process Priority in Windows 10](ProcessPriorityWindows10)
+* [Setting Process Priority in Windows 10](PersistentProcessPriorityWindows10)
