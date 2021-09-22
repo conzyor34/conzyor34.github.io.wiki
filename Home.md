@@ -11,3 +11,5 @@ Welcome to the conzyor34.github.io wiki!
 * [An ffmpeg command line, explained](FfmpegExplained)
 
 * [Create an Animated GIF with ffmpeg](CreatingAnAnimatedGIFWithFfmpeg)
+
+* [Setting Process Priority in Windows 10](ProcessPriorityWindows10)
