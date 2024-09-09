@@ -48,3 +48,9 @@
 -hls_flags +delete_segments+omit_endlist 
 /dev/shm/streams/bd2HrSLKOo/FHML7kMNJL/detectorStream.m3u8
 ```
+
+Remove the first 8 bytes from a .mp4 file masquerading as a .png:
+
+```
+dd if=video\ \[video\].mp4 of=fixed.mp4 ibs=8 skip=1
+```
