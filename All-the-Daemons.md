@@ -2,7 +2,24 @@
 
 1. Install various utilities and prerequisites
 
-        sudo apt-get install gpg        
+        sudo apt-get install gpg
+
+## Node.js
+
+1. Download and install Node.js
+
+        cd /var/tmp
+        wget https://nodejs.org/dist/v24.21.0/node-v24.21.0-linux-x64.tar.xz  
+        cd /usr/local
+        sudo tar xvf /var/tmp/node-v24.21.0-linux-x64.tar.xz
+
+2. Add to PATH
+
+        vi ~/.bashrc
+
+   Add
+
+       export PATH=/usr/local/node-v24.21.0-linux-x64/bin/:/home/<username>/node_modules/.bin:${PATH}
 
 ## mqtt
 
@@ -33,5 +50,5 @@
         wget -q https://repos.influxdata.com/influxdata-archive.key
         gpg --show-keys --with-fingerprint --with-colons ./influxdata-archive.key 2>&1 | grep -q '^fpr:\+24C975CBA61A024EE1B631787C3D57159FC2F927:$' && cat influxdata-archive.key | gpg --dearmor | sudo tee /etc/apt/keyrings/influxdata-archive.gpg > /dev/null
         echo 'deb [signed-by=/etc/apt/keyrings/influxdata-archive.gpg] https://repos.influxdata.com/debian stable main' | sudo tee /etc/apt/sources.list.d/influxdata.list
-        
+        sudo apt-get update && sudo apt-get install influxdb
 
