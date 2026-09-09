@@ -52,3 +52,51 @@
         echo 'deb [signed-by=/etc/apt/keyrings/influxdata-archive.gpg] https://repos.influxdata.com/debian stable main' | sudo tee /etc/apt/sources.list.d/influxdata.list
         sudo apt-get update && sudo apt-get install influxdb
 
+## Node-RED
+
+1. Create a ```node-red``` user
+
+        sudo groupadd -g 1001 node-red
+        sudo useradd -m -d /home/node-red -s /bin/bash -c "Node-RED" -u 1001 -g node-red node-red
+
+2. Install Node-RED
+
+        sudo su - node-red 
+        vi ~/.bashrc
+
+    Add to ```PATH```
+
+        export PATH=/usr/local/node-v24.21.0-linux-x64/bin/:/home/node-red/node_modules/.bin:${PATH}
+
+    Install using ```npm```
+
+        npm install node-red
+        exit
+
+3. Create Systemd unit
+
+        sudo vi /etc/systemd/system/node-red.service
+
+    Contents
+
+        [Unit]
+        Description=Node-RED
+        After=network.target
+        
+        [Service]
+        ExecStart=/usr/local/node-v24.21.0-linux-x64/bin/node /home/node-red/node_modules/.bin/node-red
+        Restart=always
+        User=node-red
+        EnvironmentFile=/etc/default/node-red
+        Environment=PATH=/home/node-red/bin:/usr/local/node-v24.21.0-linux-x64/bin/bin/:/home/node-red/node_modules/.bin:/usr/local/bin:/usr/bin:/bin
+        
+        [Install]
+        WantedBy=multi-user.target
+
+4. Reload Systemd and enable service
+
+        sudo systemctl daemon-reload
+        sudo systemctl enable node-red
+        sudo systemctl start node-red
+
+       
