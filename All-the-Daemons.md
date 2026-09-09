@@ -70,10 +70,18 @@
 
     Install using ```npm```
 
-        npm install node-red
+        npm install node-red@"^4"
         exit
 
-3. Create Systemd unit
+3. Create default file
+
+        sudo vi /etc/default/node-red
+
+   Contents
+
+        NODE_TLS_REJECT_UNAUTHORIZED=0
+
+4. Create Systemd unit
 
         sudo vi /etc/systemd/system/node-red.service
 
@@ -98,5 +106,9 @@
         sudo systemctl daemon-reload
         sudo systemctl enable node-red
         sudo systemctl start node-red
+
+== Deluged
+
+1. 
 
        
